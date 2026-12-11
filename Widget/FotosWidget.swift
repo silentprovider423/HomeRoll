@@ -45,6 +45,14 @@ struct PhotoWidgetView: View {
     @Environment(\.widgetFamily) private var family
     var body: some View {
         ZStack(alignment: .bottomLeading) {
+            // Das Foto ist Inhalt, nicht Hintergrund: Bei getöntem/klarem Home-Bildschirm entfernt iOS den
+            // Widget-Hintergrund – vom Widget blieb dort nur der Titel übrig
+            if let img = entry.image {
+                Color.clear.overlay {
+                    Image(uiImage: img).resizable().widgetAccentedRenderingMode(.fullColor).scaledToFill()
+                }
+                .clipped()
+            }
             if entry.item != nil {
                 LinearGradient(colors: [.clear, .black.opacity(0.6)], startPoint: .center, endPoint: .bottom)
                 VStack(alignment: .leading, spacing: 2) {
@@ -62,9 +70,7 @@ struct PhotoWidgetView: View {
                 .foregroundStyle(.secondary).padding(14)
             }
         }
-        .containerBackground(for: .widget) {
-            if let img = entry.image { Image(uiImage: img).resizable().scaledToFill() } else { Color(.secondarySystemBackground) }
-        }
+        .containerBackground(Color(.secondarySystemBackground), for: .widget)
         .widgetURL(entry.item.map { URL(string: "homeroll://\($0.memory ? "memory" : "asset")/\($0.id)")! })
     }
 }

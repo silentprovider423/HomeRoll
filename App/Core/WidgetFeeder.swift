@@ -12,8 +12,10 @@ enum WidgetFeeder {
     static func update(timeline: TimelineStore, force: Bool = false) async {
         guard !running, force || Date().timeIntervalSince(last) > 1800 else { return }
         running = true; defer { running = false }
-        let bg = UIApplication.shared.beginBackgroundTask(withName: "widget") {}
-        defer { UIApplication.shared.endBackgroundTask(bg) }
+        var bg = UIBackgroundTaskIdentifier.invalid
+        let end = { UIApplication.shared.endBackgroundTask(bg); bg = .invalid }
+        bg = UIApplication.shared.beginBackgroundTask(withName: "widget") { end() }   // Frist abgelaufen: sonst beendet iOS die App
+        defer { end() }
         await fill(timeline)
         last = Date()
     }
@@ -21,10 +23,23 @@ enum WidgetFeeder {
     private static func fill(_ timeline: TimelineStore) async {
         guard let dir = WidgetSnapshot.folder else { return }
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        // Ausgewählte Fotos: Favoriten mit Vorschau, sonst zufällige Server-Auswahl
+        let favs = timeline.allLoaded.filter { $0.isFavorite && $0.isImage && ImageCache.shared.hash($0.id) != nil }.shuffled()
+        var pool = Array(favs.prefix(12))
+        if pool.count < 6, let r = try? await ImmichClient.shared.random(size: 12) { pool += r.map(\.asset).filter(\.isImage) }
+        let photos = Array(pool.prefix(10))
+        // Erst mit den gespeicherten Rückblicken füllen: Der Neuaufbau dauert (gemessen 13–28 s), und wer die App
+        // vorher schließt, hat sonst ein leeres Widget oder alte Bilder
         let center = MemoryCenter.shared
-        if center.items.isEmpty, let server = try? await ImmichClient.shared.memories() {
-            await center.rebuild(timeline: timeline, server: server)
-        }
+        center.restore(account: timeline.account)
+        await write(photos, dir)
+        guard let server = try? await ImmichClient.shared.memories() else { return }
+        await center.rebuild(timeline: timeline, server: server)
+        await write(photos, dir)
+    }
+
+    private static func write(_ photos: [Asset], _ dir: URL) async {
+        let center = MemoryCenter.shared
         var snap = WidgetSnapshot()
         // Rückblicke: die „Heute vor …“ zuerst, dann die übrigen
         let mems = Array(center.items.prefix(6))
@@ -32,11 +47,6 @@ enum WidgetFeeder {
         for (m, f) in zip(mems, memFiles) {
             if let f { snap.memories.append(.init(id: m.id, title: m.title, subtitle: m.subtitle, file: f, memory: true)) }
         }
-        // Ausgewählte Fotos: Favoriten mit Vorschau, sonst zufällige Server-Auswahl
-        let favs = timeline.allLoaded.filter { $0.isFavorite && $0.isImage && ImageCache.shared.hash($0.id) != nil }.shuffled()
-        var pool = Array(favs.prefix(12))
-        if pool.count < 6, let r = try? await ImmichClient.shared.random(size: 12) { pool += r.map(\.asset).filter(\.isImage) }
-        let photos = Array(pool.prefix(10))
         let photoFiles = await files(photos.map(\.id), dir)
         for (a, f) in zip(photos, photoFiles) {
             if let f { snap.photos.append(.init(id: a.id, title: Fmt.dayLongMonthYear.string(from: a.date), subtitle: a.city ?? "", file: f, memory: false)) }
