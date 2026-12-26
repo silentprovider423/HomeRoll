@@ -16,6 +16,14 @@
       "category": "photo-video",
       "versions": [
         {
+          "version": "1.0.38",
+          "date": "2026-12-26T22:13:13Z",
+          "localizedDescription": "## Full-width video time bar\n\n- **Video time bar** (#74): below a video there's now a bar with the current time and the length. While you drag, it grows to the full width of the screen for more accurate scrubbing, with hundredths of a second. Drag moves from the current position, a tap jumps there. The preview strip and the frame buttons are still there.\n- **Editing**: if you reverted an edit and then made exactly the same edit again, the new version could end up in Recently Deleted. Fixed.",
+          "downloadURL": "https://github.com/silentprovider423/HomeRoll/releases/download/v1.0.38/HomeRoll.ipa",
+          "size": 3246958,
+          "minOSVersion": "26.0"
+        },
+        {
           "version": "1.0.37",
           "date": "2026-12-26T21:38:09Z",
           "localizedDescription": "## Hidden photos stay hidden, Portuguese\n\n- **Hidden, locked and deleted items no longer stay in the library.** If the original was still on the iPhone, a photo or video you had hidden on the server kept showing in the library with \"Backed up, processing …\". It's gone now, and \"processing\" only shows while the server is really working on a new upload.\n- **Edits and copies of hidden photos stay hidden**: editing, trimming, duplicating, saving a video frame or reverting to the original no longer puts anything into the visible library.\n- **Featured photos, memories and the widget** no longer pick hidden photos (thanks @Nil5959 for the hint, #79).\n- The long-press menu in Hidden now offers \"Unhide\".\n- **Portuguese** (#80, thanks @patricncosta).",
@@ -45,14 +53,6 @@
           "localizedDescription": "## Smoother opening, recent days\n\n- **Opening a photo** (#63): the photo now flies out of its tile by itself instead of Apple's zoom transition, so the grid behind keeps its size (no white bars on the sides) and nothing jumps when you swipe back down. From other grids the photo view fades in and out.\n- **Recent Days** (#69): also shows photos that are only on the iPhone and not backed up yet, like in Photos.",
           "downloadURL": "https://github.com/silentprovider423/HomeRoll/releases/download/v1.0.34/HomeRoll.ipa",
           "size": 3210140,
-          "minOSVersion": "26.0"
-        },
-        {
-          "version": "1.0.33",
-          "date": "2026-11-25T23:34:48Z",
-          "localizedDescription": "## Locked Folder, instant collections, smoother swipe down\n\n- **Locked Folder** (#68): new in Collections → Other. It shows the photos and videos in your Immich Locked Folder. The first time you enter your Immich PIN (or create one), after that Face ID is enough. Move photos in or out from the photo menu (\"Move to Locked Folder\" / \"Remove from Locked Folder\"). The folder locks again when you leave it or the app goes to the background.\n- **Collections show right away** (#69): memories, featured photos and folders are kept on the iPhone, so your section order is there immediately instead of jumping after a few seconds.\n- **Hidden** no longer shows deleted photos (they stay in Recently Deleted).\n- **Swipe down to close** (#63): the photo follows your finger in every direction, also up. When you let go it flies into its tile in the grid, the grid stays the same size and the tile stays empty until the photo lands. The 3D button hides while you drag.",
-          "downloadURL": "https://github.com/silentprovider423/HomeRoll/releases/download/v1.0.33/HomeRoll.ipa",
-          "size": 3207021,
           "minOSVersion": "26.0"
         }
       ],
