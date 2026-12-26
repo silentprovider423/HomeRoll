@@ -98,6 +98,7 @@ final class AppModel {
         // alles vom Konto vom Gerät löschen: Offline-Vorschauen, Bild-Speicher, Widget-Bilder (GitHub-Issue #8)
         OfflineSync.shared.stop(); OfflineStore.shared.clear(); ImageCache.shared.purge()
         if let w = WidgetSnapshot.folder { try? FileManager.default.removeItem(at: w) }
+        LocalPending.shared.reset()
         FolderStore.shared.reset()   // gemerkte Ordner-Titelbilder gehören zum Konto
         for k in UserDefaults.standard.dictionaryRepresentation().keys where k.hasPrefix("featured.cache.") {
             UserDefaults.standard.removeObject(forKey: k)

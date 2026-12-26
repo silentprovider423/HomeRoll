@@ -354,6 +354,7 @@ final class TimelineStore {
     }
 
     func remove(_ id: String) {
+        LocalPending.shared.leftTimeline(id)
         for (k, d) in data where d.assets?.contains(where: { $0.id == id }) == true {
             d.set(d.assets!.filter { $0.id != id }); forget(k)
         }
