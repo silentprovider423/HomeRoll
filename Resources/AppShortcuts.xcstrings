@@ -33,6 +33,16 @@
               "Найти фото в ${applicationName}"
             ]
           }
+        },
+        "pt" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Procurar em ${applicationName}",
+              "Procurar ${applicationName}",
+              "Procurar fotos em ${applicationName}"
+            ]
+          }
         }
       }
     }

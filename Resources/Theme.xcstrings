@@ -14,6 +14,12 @@
             "state" : "translated",
             "value" : "Автоматически"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automático"
+          }
         }
       }
     },
@@ -29,6 +35,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Тёмное"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escuro"
           }
         }
       }
@@ -46,6 +58,12 @@
             "state" : "translated",
             "value" : "Настройки"
           }
+        },
+        "pr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definições"
+          }
         }
       }
     },
@@ -61,6 +79,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Оформление"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aspeto"
           }
         }
       }
@@ -78,6 +102,12 @@
             "state" : "translated",
             "value" : "Готово"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluído"
+          }
         }
       }
     },
@@ -93,6 +123,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сейчас: тёмное"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualmente: Escuro"
           }
         }
       }
@@ -110,6 +146,12 @@
             "state" : "translated",
             "value" : "Сейчас: светлое"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualmente: Claro"
+          }
         }
       }
     },
@@ -126,6 +168,12 @@
             "state" : "translated",
             "value" : "Светлое"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claro"
+          }
         }
       }
     },
@@ -141,6 +189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "«Автоматически» следует настройке iPhone и переключается вместе с ней между светлым и тёмным. «Светлое» и «Тёмное» действуют всегда, независимо от настройки iPhone."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Automático» segue as definições do seu iPhone e alterna consoante o mesmo, entre Claro e Escuro. Claro e Escuro irão sempre ser aplicados, independente da definição do seu iPhone."
           }
         }
       }

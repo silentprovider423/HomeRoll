@@ -22,6 +22,12 @@
             "state" : "translated",
             "value" : "HomeRoll"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HomeRoll"
+          }
         }
       }
     },
@@ -42,6 +48,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HomeRoll"
+          }
+        },
+        "pt" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "HomeRoll"
@@ -70,6 +82,12 @@
             "state" : "translated",
             "value" : "Чтобы только вы могли открывать альбомы «Скрытые» и «Недавно удалённые»."
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para que apenas você consiga abrir “Ocultos” e “Eliminados Recentemente”."
+          }
         }
       }
     },
@@ -93,6 +111,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Для подключения к вашему фотосерверу в домашней сети."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligação ao seu servidor multimédia na sua rede doméstica."
           }
         }
       }
@@ -118,6 +142,12 @@
             "state" : "translated",
             "value" : "Чтобы сохранять фото с сервера на iPhone."
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para que as fotos do seu servidor possam ser guardadas no iPhone."
+          }
         }
       }
     },
@@ -141,6 +171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Чтобы создавать резервные копии ваших фото на вашем сервере."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para que as suas fotos possam ser guardadas no seu servidor."
           }
         }
       }
