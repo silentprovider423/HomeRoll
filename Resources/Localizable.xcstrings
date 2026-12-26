@@ -18597,6 +18597,28 @@
           }
         }
       }
+    },
+    "Videoposition": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video Position"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позиция видео"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posição do vídeo"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

@@ -337,37 +337,105 @@ struct VideoControls: View {
     @Bindable var video: VideoState
 
     var body: some View {
-        HStack {
-            Button { video.toggle() } label: {
-                Image(systemName: video.playing ? "pause.fill" : "play.fill")
-                    .font(.system(size: 17, weight: .semibold)).foregroundStyle(.white)
-                    .frame(width: 40, height: 40).contentShape(.rect)
+        HStack(spacing: 8) {
+            // beim Spulen gehört die ganze Breite der Zeitleiste (wie in Fotos)
+            if !video.isScrubbing {
+                Button { video.toggle() } label: {
+                    Image(systemName: video.playing ? "pause.fill" : "play.fill")
+                        .font(.system(size: 17, weight: .semibold)).foregroundStyle(.white)
+                        .frame(width: 44, height: 44).contentShape(.rect)
+                }
+                .glassEffect(.regular.interactive(), in: .circle)
+                .accessibilityLabel(video.playing ? String(localized: "Pause") : String(localized: "Wiedergabe"))
             }
-            .glassEffect(.regular.interactive(), in: .circle)
-            .accessibilityLabel(video.playing ? String(localized: "Pause") : String(localized: "Wiedergabe"))
+            VideoTimeBar(video: video)
             // angehalten: Bild für Bild vor und zurück
-            if !video.playing {
+            if !video.playing, !video.isScrubbing {
                 HStack(spacing: 0) {
                     Button { video.step(-1) } label: {
-                        Image(systemName: "backward.frame.fill").frame(width: 40, height: 40).contentShape(.rect)
+                        Image(systemName: "backward.frame.fill").frame(width: 40, height: 44).contentShape(.rect)
                     }
                     .accessibilityLabel(String(localized: "Ein Bild zurück"))
                     Button { video.step(1) } label: {
-                        Image(systemName: "forward.frame.fill").frame(width: 40, height: 40).contentShape(.rect)
+                        Image(systemName: "forward.frame.fill").frame(width: 40, height: 44).contentShape(.rect)
                     }
                     .accessibilityLabel(String(localized: "Ein Bild vor"))
                 }
                 .font(.system(size: 15, weight: .semibold)).foregroundStyle(.white)
                 .glassEffect(.regular.interactive(), in: .capsule)
             }
-            Spacer()
-            // beim Spulen und angehalten die genaue Stelle (mit Hundertstel), sonst die Restzeit
-            Text(video.isScrubbing || !video.playing ? Fmt.precise(video.time) : Fmt.duration(Int(max(0, video.duration - video.time) * 1000)))
-                .font(.system(size: 13, weight: .semibold).monospacedDigit()).foregroundStyle(.white)
-                .padding(.horizontal, 10).frame(height: 28)
-                .glassEffect(.regular, in: .capsule)
         }
         .padding(.horizontal, 16)
+        .animation(.snappy(duration: 0.2), value: video.isScrubbing)
+    }
+}
+
+/// Zeitleiste zum genauen Spulen (GitHub #74): Ziehen verschiebt ab der aktuellen Stelle – die volle Bildschirmbreite ist
+/// die ganze Videolänge –, Tippen springt dorthin.
+struct VideoTimeBar: View {
+    @Bindable var video: VideoState
+    @State private var startFraction: Double?
+    @State private var wasPlaying = false
+    @State private var width: CGFloat = 1
+    @State private var left: CGFloat = 0
+    @GestureState private var touching = false
+
+    private var fraction: Double { video.duration > 0 ? min(1, max(0, video.time / video.duration)) : 0 }
+
+    var body: some View {
+        VStack(spacing: 5) {
+            HStack {
+                // beim Spulen und angehalten die genaue Stelle (mit Hundertstel)
+                Text(video.isScrubbing || !video.playing ? Fmt.precise(video.time) : Fmt.duration(Int(video.time * 1000)))
+                Spacer(minLength: 4)
+                Text(Fmt.duration(Int(video.duration * 1000))).opacity(0.75)
+            }
+            .font(.system(size: 13, weight: .semibold).monospacedDigit()).foregroundStyle(.white).lineLimit(1)
+            Rectangle().fill(.white.opacity(0.3))
+                .overlay { Rectangle().fill(.white).scaleEffect(x: fraction, anchor: .leading) }
+                .clipShape(.capsule)
+                .frame(height: video.isScrubbing ? 8 : 5)
+                .frame(height: 8)
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { width = max(1, $0.width); left = $0.minX }
+        }
+        .padding(.horizontal, 16)
+        .frame(maxWidth: .infinity).frame(height: 44)
+        .glassEffect(.regular, in: .capsule)
+        .contentShape(.capsule)
+        // Bildschirmkoordinaten: die Leiste wächst beim Spulen, in eigenen Koordinaten stimmte die Strecke nicht
+        .highPriorityGesture(DragGesture(minimumDistance: 0, coordinateSpace: .global)
+            .updating($touching) { _, on, _ in on = true }
+            .onChanged { v in
+                ViewerZoom.scrubbing = true   // sonst schlösse eine leicht schräge Bewegung die Einzelansicht
+                guard startFraction != nil || abs(v.translation.width) > 3 else { return }
+                if startFraction == nil { wasPlaying = video.playing; startFraction = fraction; video.beginScrub() }
+                guard let f = startFraction else { return }
+                video.scrub(to: f + v.translation.width / width)
+            }
+            .onEnded { v in
+                if startFraction == nil {
+                    wasPlaying = video.playing
+                    video.beginScrub()
+                    video.scrub(to: (v.startLocation.x - left) / width)
+                }
+                finish()
+            })
+        // vom System abgebrochen (Anruf, Mitteilung): onEnded kommt dann nicht
+        .onChange(of: touching) { _, on in if !on { finish() } }
+        .onDisappear { finish() }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(String(localized: "Videoposition"))
+        .accessibilityValue(Fmt.duration(Int(video.time * 1000)))
+        .accessibilityAdjustableAction { d in
+            guard video.duration > 0 else { return }
+            video.seek(fraction: fraction + (d == .increment ? 1 : -1) * max(0.05, 1 / video.duration))
+        }
+    }
+
+    private func finish() {
+        ViewerZoom.scrubbing = false
+        startFraction = nil
+        video.endScrub(resume: wasPlaying)   // ohne laufendes Spulen wirkungslos
     }
 }
 

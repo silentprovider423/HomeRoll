@@ -653,6 +653,8 @@ final class ImmichClient: NSObject, URLSessionDelegate, @unchecked Sendable {
               let o = try JSONSerialization.jsonObject(with: d) as? [String: Any], let id = o["id"] as? String else {
             throw APIError.http((resp as? HTTPURLResponse)?.statusCode ?? 0, String(data: d, encoding: .utf8) ?? "")
         }
+        // dieselbe Datei gibt es schon (Bearbeitung zurückgenommen und gleich wiederholt) – sie liegt dann im Papierkorb
+        if o["status"] as? String == "duplicate", (try? await asset(id))?.isTrashed == true { try await restore([id]) }
         return id
     }
     // MARK: Backup

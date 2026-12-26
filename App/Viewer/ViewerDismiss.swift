@@ -2,7 +2,11 @@ import SwiftUI
 import UIKit
 
 /// Ist das gerade gezeigte Foto gezoomt? (setzt `ZoomScroll`) – dann gehört Wischen dem Foto, nicht dem Schließen.
-@MainActor enum ViewerZoom { static var zoomed = false }
+@MainActor enum ViewerZoom {
+    static var zoomed = false
+    /// Finger auf der Video-Zeitleiste
+    static var scrubbing = false
+}
 
 /// Wischen nach unten zum Schließen wie in Fotos – selbst gebaut (GitHub #59). Apples Zoom-Übergang bringt eigene
 /// Schließen-Gesten mit (Pinch-zu „Transform“, Wischen „SwipeDismiss“); die schnappten sich das Herauszoomen und
@@ -92,7 +96,7 @@ struct ViewerDismissGesture: UIViewRepresentable {
 
         /// Nur senkrecht nach unten und nur ungezoomt – seitlich bleibt Blättern, gezoomt bleibt Schieben.
         func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
-            guard let p = g as? UIPanGestureRecognizer, !ViewerZoom.zoomed else { return false }
+            guard let p = g as? UIPanGestureRecognizer, !ViewerZoom.zoomed, !ViewerZoom.scrubbing else { return false }
             let v = p.velocity(in: p.view)
             return v.y > 0 && v.y > abs(v.x) * 1.2
         }
