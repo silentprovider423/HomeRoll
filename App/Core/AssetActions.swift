@@ -108,6 +108,7 @@ enum AssetActions {
             let dto = try await api.asset(a.id)
             let base = ((dto.originalFileName ?? "VIDEO") as NSString).deletingPathExtension
             let id = try await api.upload(jpeg, filename: base + "_bild.jpg", created: dto.fileCreatedAt)
+            try await api.keepHidden(id, like: a)
             await copyPlace(from: dto, to: id)
             app.toast(String(localized: "Videobild als Foto gesichert"))
             await timeline.reload()
@@ -123,6 +124,7 @@ enum AssetActions {
             let dto = try await api.asset(a.id)
             let base = ((dto.originalFileName ?? "LIVE") as NSString).deletingPathExtension
             let id = try await api.upload(data, filename: base + "_video.mov", created: dto.fileCreatedAt, mime: "video/quicktime")
+            try await api.keepHidden(id, like: a)
             await copyPlace(from: dto, to: id)
             app.toast(String(localized: "Als Video gesichert"))
             await timeline.reload()
@@ -184,7 +186,8 @@ enum AssetActions {
             guard let url = api.originalURL(a.id, edited: true), let data = try? await api.data(url),
                   let dto = try? await api.asset(a.id), let copy = reencode(data) else { continue }
             let name = ((dto.originalFileName ?? "IMG") as NSString).deletingPathExtension + "_kopie.jpg"
-            if let id = try? await api.upload(copy, filename: name, created: dto.fileCreatedAt) {
+            if let id = try? await api.upload(copy, filename: name, created: dto.fileCreatedAt),
+               (try? await api.keepHidden(id, like: a)) != nil {
                 try? await api.raw("assets/copy", method: "PUT",
                                    body: api.json(["sourceId": a.id, "targetId": id, "albums": true, "favorite": true] as [String: Any]))
                 n += 1
@@ -694,6 +697,10 @@ enum AssetMenuUIKit {
             a.isLocked
                 ? UIAction(title: String(localized: "Aus gesperrtem Ordner entfernen"), image: img("lock.open")) { _ in
                     LockedFolder.moveOut(ids, app: app, timeline: timeline); onRemove?()
+                }
+                : a.isHidden
+                ? UIAction(title: String(localized: "Einblenden"), image: img("eye")) { _ in
+                    AssetActions.unhide(ids, app: app, timeline: timeline); onRemove?()
                 }
                 : UIAction(title: String(localized: "Ausblenden"), image: img("eye.slash")) { _ in app.sheet = .confirmHide([a], done: { onRemove?() }) },
             UIAction(title: String(localized: "Zum Album hinzufügen"), image: img("rectangle.stack.badge.plus")) { _ in app.sheet = .addToAlbum(ids) },

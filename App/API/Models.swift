@@ -155,6 +155,11 @@ struct AssetDTO: Decodable {
     }
 }
 
+extension AssetDTO {
+    /// Steht in der normalen Mediathek (nicht ausgeblendet, gesperrt, gelöscht oder Videoteil eines Live Photos)
+    var inLibrary: Bool { (visibility ?? "timeline") == "timeline" && isTrashed != true }
+}
+
 struct MemoryDTO: Decodable, Identifiable {
     let id: String
     let type: String

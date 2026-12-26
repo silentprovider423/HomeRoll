@@ -281,6 +281,7 @@ struct VideoTrimView: View {
                                               fields: ["fileCreatedAt": dto.fileCreatedAt, "fileModifiedAt": iso, "filename": name,
                                                        "deviceAssetId": "fotos-trim-\(UUID().uuidString)", "deviceId": "fotos-app"],
                                               checksum: sum, expensive: true)
+            try await api.keepHidden(r.id, like: asset)
             try? await api.raw("assets/copy", method: "PUT",
                                body: api.json(["sourceId": asset.id, "targetId": r.id, "albums": true, "favorite": true] as [String: Any]))
             try? await api.createStack([r.id, asset.id])
@@ -293,7 +294,8 @@ struct VideoTrimView: View {
             saving = nil
             app.toast(slow != nil ? String(localized: "Zeitlupe gesichert") : String(localized: "Gekürztes Video gesichert"))
             let new = Asset(id: r.id, isImage: false, isFavorite: asset.isFavorite, date: asset.date, ratio: asset.ratio,
-                            durationMs: Int(playLength * 1000), livePhotoVideoId: nil, city: asset.city, country: asset.country)
+                            durationMs: Int(playLength * 1000), livePhotoVideoId: nil, city: asset.city, country: asset.country,
+                            isHidden: asset.isHidden, isLocked: asset.isLocked)
             onDone(new)
             dismiss()
         } catch {

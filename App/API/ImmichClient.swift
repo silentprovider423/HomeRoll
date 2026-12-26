@@ -298,7 +298,8 @@ final class ImmichClient: NSObject, URLSessionDelegate, @unchecked Sendable {
 
     func memories() async throws -> [MemoryDTO] {
         let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.locale = Locale(identifier: "en_US_POSIX")
-        return try await request("memories", query: ["for": f.string(from: Date())])
+        let list: [MemoryDTO] = try await request("memories", query: ["for": f.string(from: Date())])
+        return list.map { MemoryDTO(id: $0.id, type: $0.type, memoryAt: $0.memoryAt, data: $0.data, assets: $0.assets.filter(\.inLibrary)) }
     }
 
     func albums() async throws -> [AlbumDTO] { try await request("albums") }
@@ -728,11 +729,22 @@ final class ImmichClient: NSObject, URLSessionDelegate, @unchecked Sendable {
     }
 
     func random(size: Int = 12) async throws -> [AssetDTO] {
-        try await request("search/random", method: "POST", body: json(["size": size, "withExif": true] as [String: Any]))
+        // Immich mischt hier auch Ausgeblendetes und Live-Videoteile unter → mehr holen und nur die Mediathek behalten
+        // (sonst stand Ausgeblendetes unter „Empfohlene Fotos“ und im Widget)
+        let r: [AssetDTO] = try await request("search/random", method: "POST", body: json(["size": size * 4, "withExif": true] as [String: Any]))
+        return Array(r.filter(\.inLibrary).prefix(size))
     }
 
     func setFavorite(_ id: String, _ fav: Bool) async throws {
         try await raw("assets/\(id)", method: "PUT", body: json(["isFavorite": fav]))
+    }
+
+    /// Neue Fassung (bearbeitet, gekürzt, dupliziert) eines ausgeblendeten oder gesperrten Objekts genauso verbergen.
+    /// Gelingt das nicht, lieber keine Kopie als eine sichtbare.
+    func keepHidden(_ newID: String, like a: Asset) async throws {
+        guard a.isHidden || a.isLocked else { return }
+        do { try await update([newID], ["visibility": a.isLocked ? "locked" : "archive"]) }
+        catch { try? await trash([newID]); throw error }
     }
 
     func trash(_ ids: [String]) async throws {

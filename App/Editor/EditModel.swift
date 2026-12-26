@@ -1166,6 +1166,7 @@ final class EditSession {
         let orig = try await api.asset(originalID)
         let name = ((orig.originalFileName ?? "IMG") as NSString).deletingPathExtension + Category.editedSuffix + ".jpg"
         let newID = try await api.upload(jpeg, filename: name, created: orig.fileCreatedAt)
+        try await api.keepHidden(newID, like: asset)
         Self.keepCaptureTime(newID, of: orig)
         if isCopy { try await dropCopy() }
         if hadServerEdits { try? await api.removeEdits(originalID) }
@@ -1180,7 +1181,8 @@ final class EditSession {
         let cropped = r0 * state.crop.width / state.crop.height
         let ratio = state.angle % 180 == 0 ? cropped : 1 / cropped
         return Asset(id: newID, isImage: true, isFavorite: asset.isFavorite, date: asset.date, ratio: ratio,
-                     durationMs: nil, livePhotoVideoId: nil, city: asset.city, country: asset.country)
+                     durationMs: nil, livePhotoVideoId: nil, city: asset.city, country: asset.country,
+                     isHidden: asset.isHidden, isLocked: asset.isLocked)
     }
 
     /// Aufnahmezeit des Originals mit Zeitzone übernehmen (wie beim Kürzen von Videos). Sonst gilt `fileCreatedAt`
@@ -1221,6 +1223,7 @@ final class EditSession {
         let orig = try await api.asset(originalID)
         let name = ((orig.originalFileName ?? "IMG") as NSString).deletingPathExtension + "_kopie.jpg"
         let id = try await api.upload(jpeg, filename: name, created: orig.fileCreatedAt)
+        try await api.keepHidden(id, like: asset)
         Self.keepCaptureTime(id, of: orig)
         try? await api.tag([id], with: "Kategorie/Bearbeitet")
         return try await api.asset(id).asset
@@ -1238,6 +1241,10 @@ final class EditSession {
     /// „Original wiederherstellen“
     func restore() async throws -> Asset {
         let api = ImmichClient.shared
+        // erst das Original verbergen, dann die Fassung darüber entfernen – sonst käme es in die Mediathek zurück
+        if isCopy, asset.isHidden || asset.isLocked {
+            try await api.update([originalID], ["visibility": asset.isLocked ? "locked" : "archive"])
+        }
         if isCopy { try await dropCopy() }
         if hadServerEdits || !isCopy {
             let oldHash = try? await api.asset(originalID).thumbhash
