@@ -14,6 +14,12 @@
             "state" : "translated",
             "value" : "Не удалось: %lld"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld falharam"
+          }
         }
       }
     },
@@ -29,6 +35,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сохранено: %lld"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld guardados"
           }
         }
       }
@@ -70,6 +82,36 @@
               }
             }
           }
+        },
+        "pt" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Guardar %lld elemento no servidor"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Guardar %lld elementos no servidor"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Guardar %lld elementos no servidor"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Guardar %lld elementos no servidor"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -85,6 +127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Уже на сервере: %lld"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld já existia(m)"
           }
         }
       }
@@ -102,6 +150,12 @@
             "state" : "translated",
             "value" : "Сохранить на вашем сервере 1 объект"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar 1 elemento no servidor"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отменить"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
           }
         }
       }
@@ -134,6 +194,12 @@
             "state" : "translated",
             "value" : "Сохранить на вашем сервере"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cópia de segurança"
+          }
         }
       }
     },
@@ -149,6 +215,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сначала откройте HomeRoll и войдите в аккаунт."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primeiro abra a aplicação HomeRoll e inicie sessão."
           }
         }
       }
@@ -166,6 +238,12 @@
             "state" : "translated",
             "value" : "Готово"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feito"
+          }
         }
       }
     },
@@ -181,6 +259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Фото"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos"
           }
         }
       }

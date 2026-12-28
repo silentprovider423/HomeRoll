@@ -14,6 +14,12 @@
             "state" : "translated",
             "value" : "Подборка фото"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destaques"
+          }
         }
       }
     },
@@ -29,6 +35,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Воспоминания из вашей медиатеки, например «В этот день 2 года назад»."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordações como “Há 2 anos” da biblioteca."
           }
         }
       }
@@ -46,6 +58,12 @@
             "state" : "translated",
             "value" : "Каждый час — другое любимое фото."
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma fotografia dos favoritos por hora."
+          }
         }
       }
     },
@@ -62,6 +80,12 @@
             "state" : "translated",
             "value" : "Откройте HomeRoll, чтобы здесь появились фото."
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra o HomeRoll para as fotografias aparecerem aqui."
+          }
         }
       }
     },
@@ -77,6 +101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Воспоминания"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordações"
           }
         }
       }
